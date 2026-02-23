@@ -1,26 +1,164 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0c1d1b;
+  --primary: #0f2321;
+  --primary-light: #1a3533;
+  --primary-dark: #071a18;
+  --accent: #00a897;
+  --accent-light: #33bfb0;
+  --accent-dark: #008f80;
+  --muted: #f5f8f8;
+  --muted-foreground: #45a197;
+  --card: #ffffff;
+  --card-foreground: #0c1d1b;
+  --border: #e6f4f3;
+  --ring: #00a897;
+  --radius: 0.625rem;
+  /* Hotel booking section (same palette) */
+  --hotel: #00a897;
+  --hotel-dark: #008f80;
+  --hotel-light: #e6f4f3;
+  --hotel-bg: #f5f8f8;
+  --hotel-text: #0c1d1b;
+  --hotel-muted: #45a197;
+  --hotel-border: #e6f4f3;
+  --sidebar-background: oklch(0.98 0.01 100);
+  --sidebar-foreground: oklch(0.41 0.02 100);
+  --sidebar-primary: oklch(0.21 0.006 100);
+  --sidebar-primary-foreground: oklch(0.98 0.005 100);
+  --sidebar-accent: oklch(0.96 0.015 100);
+  --sidebar-accent-foreground: oklch(0.41 0.02 100);
+  --sidebar-border: oklch(0.88 0.02 100);
+  --sidebar-ring: oklch(0.73 0.08 75);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-primary-dark: var(--primary-dark);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-accent-dark: var(--accent-dark);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-sidebar-background: var(--sidebar-background);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-hotel: var(--hotel);
+  --color-hotel-dark: var(--hotel-dark);
+  --color-hotel-light: var(--hotel-light);
+  --color-hotel-bg: var(--hotel-bg);
+  --color-hotel-text: var(--hotel-text);
+  --color-hotel-muted: var(--hotel-muted);
+  --color-hotel-border: var(--hotel-border);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
   }
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-dark);
+}
+
+/* Parallax container */
+.parallax-container {
+  perspective: 1px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* Selection color */
+::selection {
+  background: var(--accent);
+  color: white;
+}
+
+/* Animated underline */
+.animated-underline {
+  position: relative;
+}
+
+.animated-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.animated-underline:hover::after {
+  width: 100%;
+}
+
+/* Glass effect */
+.glass {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Hero gradient overlay */
+.gradient-overlay-hero {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 168, 151, 0.55) 0%,
+    rgba(51, 191, 176, 0.35) 50%,
+    rgba(0, 201, 181, 0.6) 100%
+  );
+}
+
+/* Text gradient — teal */
+.text-gradient {
+  background: linear-gradient(135deg, #00a897 0%, #33bfb0 50%, #00c9b5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
